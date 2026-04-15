@@ -1,0 +1,19 @@
+{
+  "name": "ai-preview",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c cyan,yellow \"npm run dev --workspace @ai-preview/server\" \"npm run dev --workspace @ai-preview/web\"",
+    "dev:server": "npm run dev --workspace @ai-preview/server",
+    "dev:web": "npm run dev --workspace @ai-preview/web",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  }
+}
